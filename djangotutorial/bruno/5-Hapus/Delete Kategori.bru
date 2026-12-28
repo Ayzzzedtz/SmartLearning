@@ -1,0 +1,17 @@
+meta {
+  name: Delete Kategori
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/kategori/{{kategoriId}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 204", function () {
+    expect(res.status).to.equal(204);
+  });
+}

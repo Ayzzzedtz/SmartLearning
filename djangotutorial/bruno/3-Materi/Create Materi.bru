@@ -1,0 +1,36 @@
+meta {
+  name: Create Materi
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/materi/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "kursus": "{{kursusId}}",
+    "judul_materi": "Variabel",
+    "jenis_file": "teks",
+    "deskripsi": "Pengenalan variabel"
+  }
+}
+
+script:post-response {
+  bru.setVar("materiId", res.body.id_materi);
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+  test("data sesuai", function () {
+    expect(res.body.judul_materi).to.equal("Variabel");
+  });
+  test("ada id", function () {
+    expect(res.body.id_materi).to.be.a("number");
+  });
+}

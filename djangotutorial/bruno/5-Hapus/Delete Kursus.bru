@@ -1,0 +1,17 @@
+meta {
+  name: Delete Kursus
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/kursus/{{kursusId}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 204", function () {
+    expect(res.status).to.equal(204);
+  });
+}

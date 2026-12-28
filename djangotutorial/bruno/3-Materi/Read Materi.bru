@@ -1,0 +1,20 @@
+meta {
+  name: Read Materi
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/materi/{{materiId}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("data sesuai", function () {
+    expect(res.body.judul_materi).to.equal("Variabel");
+  });
+}

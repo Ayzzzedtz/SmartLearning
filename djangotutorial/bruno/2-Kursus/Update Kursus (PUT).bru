@@ -1,0 +1,30 @@
+meta {
+  name: Update Kursus (PUT)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/kursus/{{kursusId}}/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "judul_kursus": "Dasar Python Lanjutan",
+    "deskripsi": "Belajar Python lebih dalam",
+    "kategori": "{{kategoriId}}",
+    "harga": 150000,
+    "rating": 4.8
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("data berubah", function () {
+    expect(res.body.judul_kursus).to.equal("Dasar Python Lanjutan");
+  });
+}

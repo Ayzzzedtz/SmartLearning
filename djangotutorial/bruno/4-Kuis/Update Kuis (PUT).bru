@@ -1,0 +1,29 @@
+meta {
+  name: Update Kuis (PUT)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/kuis/{{kuisId}}/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "kursus": "{{kursusId}}",
+    "pertanyaan": "Apa fungsi variabel?",
+    "pilihan_jawaban": "Menyimpan data\nMenghapus data\nMencetak data",
+    "jawaban_benar": "A"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("data berubah", function () {
+    expect(res.body.pertanyaan).to.equal("Apa fungsi variabel?");
+  });
+}

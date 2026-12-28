@@ -1,0 +1,20 @@
+meta {
+  name: List Kursus
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/kursus/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("ada results", function () {
+    expect(res.body.results).to.be.an("array");
+  });
+}

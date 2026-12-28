@@ -1,0 +1,27 @@
+meta {
+  name: Update Kategori (PUT)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/kategori/{{kategoriId}}/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nama_kategori": "Pemrograman Web",
+    "deskripsi": "Belajar membuat website"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("data berubah", function () {
+    expect(res.body.nama_kategori).to.equal("Pemrograman Web");
+  });
+}

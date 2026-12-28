@@ -1,0 +1,17 @@
+meta {
+  name: Read Kategori Setelah Dihapus
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/kategori/{{kategoriId}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

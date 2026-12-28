@@ -1,0 +1,26 @@
+meta {
+  name: Edit Sebagian Kursus (PATCH)
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/kursus/{{kursusId}}/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "deskripsi": "Deskripsi diubah"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("data berubah", function () {
+    expect(res.body.deskripsi).to.equal("Deskripsi diubah");
+  });
+}

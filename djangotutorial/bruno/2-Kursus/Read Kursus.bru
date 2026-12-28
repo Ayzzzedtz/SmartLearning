@@ -1,0 +1,20 @@
+meta {
+  name: Read Kursus
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/kursus/{{kursusId}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("data sesuai", function () {
+    expect(res.body.judul_kursus).to.equal("Dasar Python");
+  });
+}

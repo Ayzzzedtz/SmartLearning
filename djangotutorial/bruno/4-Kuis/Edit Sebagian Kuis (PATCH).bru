@@ -1,0 +1,26 @@
+meta {
+  name: Edit Sebagian Kuis (PATCH)
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/kuis/{{kuisId}}/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "jawaban_benar": "B"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("data berubah", function () {
+    expect(res.body.jawaban_benar).to.equal("B");
+  });
+}

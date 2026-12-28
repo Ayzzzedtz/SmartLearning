@@ -1,0 +1,36 @@
+meta {
+  name: Create Kuis
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/kuis/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "kursus": "{{kursusId}}",
+    "pertanyaan": "Apa itu variabel?",
+    "pilihan_jawaban": "Tempat menyimpan data\nNama fungsi\nJenis file",
+    "jawaban_benar": "A"
+  }
+}
+
+script:post-response {
+  bru.setVar("kuisId", res.body.id_kuis);
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+  test("data sesuai", function () {
+    expect(res.body.pertanyaan).to.equal("Apa itu variabel?");
+  });
+  test("ada id", function () {
+    expect(res.body.id_kuis).to.be.a("number");
+  });
+}

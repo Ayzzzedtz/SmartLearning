@@ -1,0 +1,34 @@
+meta {
+  name: Create Kategori
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/kategori/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nama_kategori": "Pemrograman",
+    "deskripsi": "Belajar coding"
+  }
+}
+
+script:post-response {
+  bru.setVar("kategoriId", res.body.id_kategori);
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+  test("data sesuai", function () {
+    expect(res.body.nama_kategori).to.equal("Pemrograman");
+  });
+  test("ada id", function () {
+    expect(res.body.id_kategori).to.be.a("number");
+  });
+}

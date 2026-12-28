@@ -1,0 +1,20 @@
+meta {
+  name: Read Kategori
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/kategori/{{kategoriId}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("data sesuai", function () {
+    expect(res.body.nama_kategori).to.equal("Pemrograman");
+  });
+}

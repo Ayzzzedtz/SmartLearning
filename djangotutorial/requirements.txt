@@ -1,0 +1,7 @@
+django>=6.1,<7.0
+pillow
+djangorestframework
+gunicorn
+whitenoise
+dj-database-url
+psycopg2-binary

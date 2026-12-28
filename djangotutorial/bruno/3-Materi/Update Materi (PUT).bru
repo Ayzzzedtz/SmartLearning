@@ -1,0 +1,29 @@
+meta {
+  name: Update Materi (PUT)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/materi/{{materiId}}/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "kursus": "{{kursusId}}",
+    "judul_materi": "Variabel dan Tipe Data",
+    "jenis_file": "teks",
+    "deskripsi": "Variabel dan tipe data"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  test("data berubah", function () {
+    expect(res.body.judul_materi).to.equal("Variabel dan Tipe Data");
+  });
+}
